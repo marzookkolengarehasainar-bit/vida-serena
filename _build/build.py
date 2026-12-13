@@ -231,9 +231,7 @@ def build_home():
 <div class="start anim" style="--d:.18s"><div class="faces"><img src="{U("1518684079-3c830dcef090", 120, 120)}" alt=""><img src="{U("1582672060674-bc2bd808a8b5", 120, 120)}" alt=""><img src="{U("1512453979798-5ea266f8880c", 120, 120)}" alt=""><b>+</b></div><a class="btn mint" href="~/pathway-finder.html">Let's Get Started</a></div>
 <div class="glance anim" style="--d:.24s"><strong>0%</strong><div><h4>Personal income tax</h4><span>on salaries in the UAE — plus 100% foreign ownership for most businesses</span></div></div>
 </div>
-<div class="h-photo anim" style="--d:.1s"><div class="rings" aria-hidden="true"></div><div class="disc"><img src="{U("1612349317150-e413f6a5b16d", 700, 950)}" alt="A doctor in a white coat, smiling"></div>
-<div class="chip c1"><i>{ic("steth")}</i><span><b>DHA licensing</b>Doctors &amp; clinicians</span></div>
-<div class="chip c2"><i>{ic("building")}</i><span><b>Company setup</b>Free zone or mainland</span></div></div>
+<div class="h-photo anim" style="--d:.1s"><div class="rings" aria-hidden="true"></div><div class="disc"><img src="{U("1612349317150-e413f6a5b16d", 700, 950)}" alt="A doctor in a white coat, smiling"></div></div>
 <div class="h-side anim" style="--d:.2s">
 <div><h4><i>{ic("compass")}</i>Our services</h4><div class="svc-mini">{"".join(f'<a href="~/services/{s["slug"]}.html">{s["name"]}</a>' for s in SERVICES[:5])}</div></div>
 <div><h4>Explore Dubai</h4><div class="gal"><a href="~/services/golden-visa.html"><img src="{U("1546412414-e1885259563a", 300, 320)}" alt="Burj Al Arab"><small>Golden Visa</small><span>{ARROW}</span></a><a href="~/blog/moving-to-dubai-with-family.html"><img src="{U("1526495124232-a04e1849168c", 300, 320)}" alt="Dubai skyline at night"><small>Living here</small><span>{ARROW}</span></a></div></div>
