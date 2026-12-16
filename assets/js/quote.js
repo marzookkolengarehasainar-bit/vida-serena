@@ -79,7 +79,7 @@
     const rows = L.map(l => `<tr${l.sub ? ' class="sub"' : ''}><td>${esc(l.name)}${l.qty > 1 && l.total != null ? `<small>${l.qty} × ${aed(l.unit)}</small>` : ''}</td><td>${l.total == null ? `<em>${esc(l.label || '')}</em>` : aed(l.total)}</td></tr>`).join('');
     $('.q-lines', sheet).innerHTML = rows || `<tr class="empty"><td colspan="2">Choose a service or start from a template to build your quotation.</td></tr>`;
     $('.q-total b', sheet).textContent = aed(total) + (onReq ? ' +' : '');
-    $('.q-count').textContent = L.length ? `${L.length} item${L.length > 1 ? 's' : ''} · ${aed(total)}` : 'No items yet';
+    $('.q-count').innerHTML = L.length ? `<small style="opacity:.7;font-weight:500">${L.length} item${L.length > 1 ? 's' : ''} · </small>${aed(total)}` : 'No items yet';
     $$('.q-act').forEach(b => b.disabled = !L.length);
     try { history.replaceState(null, '', '#q=' + btoa(encodeURIComponent(JSON.stringify(S)))); } catch (e) {}
     const f = $('#qForm'); if (f) f.elements.quote.value = summary(L, total);

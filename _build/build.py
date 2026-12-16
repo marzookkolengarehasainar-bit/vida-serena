@@ -111,6 +111,7 @@ def header(r, active):
 {item("blog/index.html","Insights","blog")}
 {item("about.html","About","about")}
 {item("contact.html","Contact","contact")}
+<li class="m-cta"><a class="btn" href="{r}contact.html">Book A Consultation</a><div><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("chat")}WhatsApp</a><a href="tel:{PHONE.replace(' ','')}">{ic("phone")}Call us</a><a href="mailto:{EMAIL}">{ic("mail")}Email</a></div><p>{ic("clock")}Monday–Friday · 9:00–18:00 (GST)</p></li>
 </ul>
 <div class="cta"><a class="soc" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp">{ic("chat")}</a><a class="soc" href="tel:{PHONE.replace(' ','')}" aria-label="Call">{ic("phone")}</a><a class="soc" href="mailto:{EMAIL}" aria-label="Email">{ic("mail")}</a><a class="btn" href="{r}contact.html">Book A Consultation</a></div>
 
@@ -398,7 +399,7 @@ def build_pages():
      {"id": "attest", "name": "International Document Attestation", "icon": "file", "slug": "attestation",
       "blurb": "Document attestation and legalisation assistance for individuals and businesses relocating to or operating in the UAE.",
       "items": [{"id": "germany", "name": "German Documents", "price": 1500}, {"id": "uk", "name": "UK Documents", "price": 2000},
-                {"id": "eu", "name": "Other EU Countries' Documents", "price": 18000}, {"id": "india", "name": "Indian Documents", "price": 600}],
+                {"id": "eu", "name": "Other EU Countries' Documents", "price": 1800}, {"id": "india", "name": "Indian Documents", "price": 600}],
       "notes": ["Final charges may vary depending on document type, issuing country and relevant authority requirements."]},
     ]
     G = {g["id"]: g for g in PRICING}
@@ -442,7 +443,7 @@ def build_pages():
 </div>
 <form class="form qmail" id="qForm" data-lead="quote"><b class="full">Email me this quotation</b><input type="hidden" name="quote"><input class="full" name="name" placeholder="Full name" required aria-label="Full name"><input name="email" type="email" placeholder="Email" required aria-label="Email"><input name="phone" type="tel" placeholder="Phone / WhatsApp" aria-label="Phone"><button class="btn full" type="submit">Send my quotation {ARROW}</button></form>
 </aside></div>
-<div class="qbar-m"><span class="q-count">No items yet</span><a class="btn sm" href="#qsheet">View quote</a></div>'''
+<div class="qbar-m"><span class="q-count">No items yet</span><a class="btn sm" href="#qsheet">View</a></div>'''
     price_cards = "".join(f'''<div class="pcard reveal"><div class="pc-h"><span class="qi">{ic(g["icon"])}</span><div><h3>{g["name"]}</h3><p>{g["blurb"]}</p></div></div>
 <ul>{"".join(f'<li><span>{i["name"]}</span><b>{money(i)}</b></li>' for i in g["items"])}</ul>{"".join(f'<p class="pnote">{n}</p>' for n in g["notes"])}<a class="link" href="~/services/{g["slug"]}.html">About this service {ARROW}</a></div>''' for g in PRICING)
     pfaq = [("Are these prices fixed?", "They are Vida Serena's published service prices. Mainland formation can vary with the business activity, licensing authority and government requirements; we confirm the final figure in a written quotation before you pay anything."),
