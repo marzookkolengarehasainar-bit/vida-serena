@@ -107,7 +107,7 @@ def header(r, active):
 <ul class="menu">
 <li class="has-drop"><button aria-expanded="false">Services {ic("chev","chev")}</button><div class="drop">{drop}</div></li>
 {item("how-it-works.html","How it works","how")}
-{item("costs.html","Costs","costs")}
+{item("costs.html","Pricing","costs")}
 {item("blog/index.html","Insights","blog")}
 {item("about.html","About","about")}
 {item("contact.html","Contact","contact")}
@@ -128,7 +128,7 @@ def footer(r):
 <p class="nl">Sign up for our newsletter</p>
 <form class="news" data-lead="newsletter"><input name="email" type="email" placeholder="Your email" required aria-label="Email"><button class="btn sm" type="submit">Subscribe</button></form></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
-<div><h4>Company</h4><ul><li><a href="{r}about.html">About us</a></li><li><a href="{r}how-it-works.html">How it works</a></li><li><a href="{r}costs.html">Cost calculator</a></li><li><a href="{r}pathway-finder.html">Pathway finder</a></li><li><a href="{r}blog/index.html">Insights</a></li><li><a href="{r}free-guide.html">Free guide</a></li><li><a href="{r}faq.html">FAQ</a></li><li><a href="{r}privacy.html">Privacy policy</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="{r}about.html">About us</a></li><li><a href="{r}how-it-works.html">How it works</a></li><li><a href="{r}costs.html">Instant quotation</a></li><li><a href="{r}pathway-finder.html">Pathway finder</a></li><li><a href="{r}blog/index.html">Insights</a></li><li><a href="{r}free-guide.html">Free guide</a></li><li><a href="{r}faq.html">FAQ</a></li><li><a href="{r}privacy.html">Privacy policy</a></li></ul></div>
 <div><h4>Get in touch</h4><ul class="cl"><li>{ic("phone")}<a href="tel:{PHONE.replace(' ','')}">{PHONE}</a></li><li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ic("clock")}{HOURS}</li><li>{ic("pin")}{ADDRESS}</li></ul>
 <p style="margin-top:20px"><a class="btn sm" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ic("chat")} WhatsApp us</a></p></div>
 </div>
@@ -199,7 +199,7 @@ FLAGS = {
 def build_home():
     tab = lambda s, on="": f'<a class="{on}" href="~/services/{s["slug"]}.html"><i>{ic(s["icon"])}</i><span><b>{s["name"]}</b>{s["blurb"]}</span></a>'
     trio = tab(BY_SLUG["company-formation"], "on") + tab(BY_SLUG["healthcare-licensing"]) + tab(BY_SLUG["golden-visa"])
-    also = "".join(f'<a href="~/services/{x}.html">{ic(BY_SLUG[x]["icon"])}{BY_SLUG[x]["name"]}</a>' for x in ["professional-licensing", "residence-visas", "banking-tax", "relocation"]) + f'<a href="~/costs.html">{ic("calc")}Cost calculator</a>'
+    also = "".join(f'<a href="~/services/{x}.html">{ic(BY_SLUG[x]["icon"])}{BY_SLUG[x]["name"]}</a>' for x in ["professional-licensing", "residence-visas", "banking-tax", "attestation", "relocation"]) + f'<a href="~/costs.html">{ic("calc")}Instant quotation</a>'
     names = ["DMCC", "IFZA", "Meydan Free Zone", "Dubai South", "DET Mainland", "Dubai Health Authority", "MOHAP", "DoH Abu Dhabi", "ICP", "GDRFA", "Federal Tax Authority"]
     icons = ["building", "building", "building", "building", "building", "steth", "steth", "steth", "passport", "passport", "bank"]
     strip = "".join(f'<span>{ic(i)}{n}</span>' for n, i in zip(names, icons)) * 2
@@ -370,31 +370,98 @@ def build_pages():
 {cta_band()}'''
     page("how-it-works.html", "How it works | Vida Serena", "The Vida Serena relocation process: discovery call, written plan, licence or credentials, visas and settling in Dubai.", body, "how")
 
-    # costs
-    rows = [("Free zone licence, no visa", 12500, 20000, "Registration, licence, flexi-desk"), ("Free zone with investor visa", 25000, 55000, "Licence, visa, medical, Emirates ID"),
-            ("Mainland company with visa", 30000, 60000, "Depends on office (Ejari) and approvals"), ("Family visa, per dependant", 4000, 7000, "Entry permit, medical, Emirates ID; insurance extra"),
-            ("DHA DataFlow verification (doctor)", 1235, 1235, "Typical package; extra documents cost more")]
-    mx = 60000
-    bars = "".join(f'<div class="bar-row"><div class="h">{n}<span>AED {a:,}{"" if a == b else f" – {b:,}"}</span></div><div class="t"><i style="left:{a/mx*100:.1f}%;width:{max((b-a)/mx*100,1.2):.1f}%"></i></div><small>{d}</small></div>' for n, a, b, d in rows)
-    seg = lambda name, opts: '<div class="seg">' + "".join(f'<label><input type="radio" name="{name}" value="{v}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (v, t) in enumerate(opts)) + "</div>"
-    body = phero([("Home", "index.html"), ("Costs", "")], "What it costs to move to Dubai — honestly", "Indicative first-year ranges and a calculator to plan your budget. Your consultation gives you an exact, itemised quote.")
-    body += f'''<section><div class="wrap"><div class="sec-head reveal"><h2>Estimate your first-year set-up cost</h2><p class="lede">Adjust the options to see a planning range. Figures exclude our service fee, housing and health insurance.</p></div>
-<div class="calc reveal"><form class="panel" id="calc">
-<div class="field"><b>Jurisdiction</b>{seg("jur", [("fz", "Free zone"), ("ml", "Mainland")])}</div>
-<div class="field"><b>Office</b>{seg("office", [("flexi", "Flexi-desk"), ("office", "Private office")])}</div>
-<div class="field"><b>Visas for you and staff</b><div class="range"><input type="range" name="visas" min="0" max="8" value="1" aria-label="Visas"><output id="vOut">1</output></div></div>
-<div class="field"><b>Family members to sponsor</b><div class="range"><input type="range" name="deps" min="0" max="6" value="0" aria-label="Family members"><output id="dOut">0</output></div></div>
-<div class="field" style="margin:0"><b>Accounting &amp; tax filings in year one</b>{seg("acct", [("yes", "Include"), ("no", "Not needed")])}</div>
-</form><aside class="est" id="est" aria-live="polite"></aside></div></div></section>
-<section class="soft"><div class="wrap split" style="align-items:start"><div class="reveal"><h2>Where the money goes</h2><p class="lede">Ranges reflect 2026 published packages from Dubai free zones and set-up providers. They change often — we confirm current fees with the relevant authority before you commit.</p></div>
-<div class="bars panel reveal">{bars}<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>AED 0</span><span>30k</span><span>60k</span></div></div></div></section>
-<section><div class="wrap"><div class="grid g3" data-stagger>
-<div class="card"><div class="ic">{ic("file")}</div><h3>Itemised, in writing</h3><p>Every quote separates government fees, third-party costs and our fee. If something isn't listed, you don't pay it.</p></div>
-<div class="card"><div class="ic">{ic("clock")}</div><h3>Plan for year two</h3><p>Budget for licence renewal, visa renewal (usually every two years) and annual accounting and tax filings.</p></div>
-<div class="card"><div class="ic">{ic("shield")}</div><h3>Eligibility before fees</h3><p>We confirm you qualify for your route before you pay for applications, verification or exams.</p></div>
-</div></div></section>
-{cta_band("Want an exact number?", "Book a free consultation and receive an itemised quote for your route, family and timeline.")}'''
-    page("costs.html", "Dubai company setup & relocation costs | Vida Serena", "Indicative costs for Dubai free zone and mainland company setup, visas, family visas and DHA licensing — with an interactive cost calculator.", body, "costs")
+    # pricing & instant quote
+    import json as _json
+    PRICING = [
+     {"id": "company", "name": "Company Formation & Business Setup", "icon": "building", "slug": "company-formation",
+      "blurb": "Comprehensive business establishment solutions for entrepreneurs and investors looking to establish their presence in the UAE.",
+      "items": [{"id": "mainland", "name": "Mainland Company Formation Package", "price": 20000},
+                {"id": "engineering", "name": "Engineering & Construction Company Formation and Activity Registration", "price": 32000},
+                {"id": "quota", "name": "Quota Application", "price": None, "label": "Unlimited"}],
+      "notes": ["Mainland company formation prices may vary depending on the selected business activity, licensing authority and applicable government requirements.", "Quota applications are subject to applicable regulatory requirements and approvals."]},
+     {"id": "visa", "name": "UAE Residency & Visa Services", "icon": "passport", "slug": "residence-visas",
+      "blurb": "Complete residency and visa assistance for investors, employees and families relocating to the UAE.",
+      "items": [{"id": "investor", "name": "Investor Visa", "price": 5000}, {"id": "first", "name": "First Employee Visa", "price": 6000},
+                {"id": "additional", "name": "Additional Employee Visa", "price": 7500}, {"id": "spouse", "name": "Spouse Residence Visa", "price": 4000},
+                {"id": "children", "name": "Children's Residence Visa (Below 18 Years)", "price": 4000}, {"id": "parents", "name": "Parents Residence Visa (1 Year)", "price": 4000}],
+      "notes": []},
+     {"id": "golden", "name": "Golden Visa Services", "icon": "star", "slug": "golden-visa",
+      "blurb": "Professional consultation and application assistance for eligible investors and property owners.",
+      "items": [{"id": "golden", "name": "Golden Visa Consultation & Application (Investor / Property Owner)", "price": 15000}], "notes": []},
+     {"id": "medical", "name": "Professional & Specialised Licensing", "icon": "steth", "slug": "healthcare-licensing",
+      "blurb": "Licensing assistance and regulatory support for specialised professional sectors.",
+      "items": [{"id": "medical", "name": "Medical Licensing Package", "price": 20000}], "notes": []},
+     {"id": "bank", "name": "Corporate Banking & Tax Services", "icon": "bank", "slug": "banking-tax",
+      "blurb": "Business banking assistance and ongoing corporate tax compliance support.",
+      "items": [{"id": "bank", "name": "Corporate Bank Account Opening Assistance", "price": 2500}, {"id": "tax", "name": "Tax Compliance Services", "price": 6000, "unit": "per year"}],
+      "notes": ["Bank account opening is subject to bank approval and compliance requirements."]},
+     {"id": "attest", "name": "International Document Attestation", "icon": "file", "slug": "attestation",
+      "blurb": "Document attestation and legalisation assistance for individuals and businesses relocating to or operating in the UAE.",
+      "items": [{"id": "germany", "name": "German Documents", "price": 1500}, {"id": "uk", "name": "UK Documents", "price": 2000},
+                {"id": "eu", "name": "Other EU Countries' Documents", "price": 18000}, {"id": "india", "name": "Indian Documents", "price": 600}],
+      "notes": ["Final charges may vary depending on document type, issuing country and relevant authority requirements."]},
+    ]
+    G = {g["id"]: g for g in PRICING}
+    I_ = {i["id"]: i for g in PRICING for i in g["items"]}
+    money = lambda i: i.get("label") if i["price"] is None else f'AED {i["price"]:,}' + (f' <small>{i["unit"]}</small>' if i.get("unit") else "")
+    def step(id, label, hint="", mx=20):
+        return f'<div class="qrow"><div><b>{label}</b><span>{hint or money(I_[id])}</span></div><div class="stepper" data-id="{id}" data-max="{mx}"><button type="button" class="minus" aria-label="Fewer">−</button><output>0</output><button type="button" class="plus" aria-label="More">+</button></div></div>'
+    def check(id, label):
+        return f'<label class="qrow qcheck"><div><b>{label}</b><span>{money(I_[id])}</span></div><input type="checkbox" data-id="{id}"><i aria-hidden="true"></i></label>'
+    def group(gid, title, sub, inner):
+        g = G[gid]
+        return f'<div class="qgroup" data-group="{gid}"><label class="qhead"><span class="qi">{ic(g["icon"])}</span><span><b>{title}</b><small>{sub}</small></span><span class="switch"><input type="checkbox" aria-label="Include {title}"><i></i></span></label><div class="qbody">{inner}</div></div>'
+    auths = "".join(f'<button type="button" data-a="{a}" aria-pressed="false">{t}</button>' for a, t in [("DET mainland", "Mainland (DET)"), ("DMCC", "DMCC"), ("IFZA", "IFZA"), ("Meydan Free Zone", "Meydan")])
+    company_inner = f'''<div class="pkgs">
+<label class="pkg"><input type="radio" name="pkg" value="mainland"><span><b>Mainland company formation</b><small>Package</small><em>AED 20,000</em></span></label>
+<label class="pkg"><input type="radio" name="pkg" value="engineering"><span><b>Engineering &amp; construction</b><small>Formation and activity registration</small><em>AED 32,000</em></span></label>
+<label class="pkg"><input type="radio" name="pkg" value="freezone"><span><b>Free zone company</b><small>DMCC, IFZA or Meydan</small><em>Quoted on request</em></span></label></div>
+{check("quota", "Quota application")}
+<div class="actf"><b>Business activities <small>· search {6669:,} official activities</small></b>
+<div class="auths" id="actAuth">{auths}</div>
+<input id="actQ" type="search" placeholder="Search activities, e.g. consultancy, clinic, e-commerce" autocomplete="off" aria-label="Search business activities">
+<ul class="actres" id="actRes" aria-live="polite"></ul>
+<p class="muted" id="actNone">No activities added yet — add up to 10.</p><ul class="actsel" id="actSel"></ul></div>'''
+    builder = f'''<div class="qb" id="qb" data-wa="{WHATSAPP}">
+<div class="qforms">
+<div class="presets"><b>Start from a template</b><div><button type="button" data-preset="founder" aria-pressed="false">{ic("briefcase")}Founder + family</button><button type="button" data-preset="team" aria-pressed="false">{ic("users")}Company + 4 staff</button><button type="button" data-preset="doctor" aria-pressed="false">{ic("steth")}Doctor relocating</button><button type="button" data-preset="golden" aria-pressed="false">{ic("star")}Golden Visa investor</button><button type="button" id="qReset" class="reset">Clear all</button></div></div>
+{group("company", "Company formation", "Mainland, engineering or free zone, plus your activities", company_inner)}
+{group("visa", "Residency &amp; visas", "Investor, employee and family visas", step("investor", "Investor visa", mx=10) + step("first", "First employee visa", mx=1) + step("additional", "Additional employee visas", mx=50) + step("spouse", "Spouse residence visa", mx=4) + step("children", "Children's residence visa", "AED 4,000 · below 18 years", 10) + step("parents", "Parents residence visa", "AED 4,000 · 1 year", 4))}
+{group("golden", "Golden Visa", "Investor / property owner — consultation and application", '<p class="qnote">Golden Visa Consultation &amp; Application (Investor / Property Owner) — <b>AED 15,000</b></p>')}
+{group("medical", "Medical licensing", "DHA, DOH and MOHAP licensing support", step("medical", "Medical licensing package", "AED 20,000 per professional", 10))}
+{group("bank", "Corporate banking &amp; tax", "Bank account opening and corporate tax compliance", check("bank", "Corporate bank account opening assistance") + step("tax", "Tax compliance services", "AED 6,000 per year", 5))}
+{group("attest", "Document attestation", "Degrees, marriage and birth certificates", step("india", "Indian documents") + step("germany", "German documents") + step("uk", "UK documents") + step("eu", "Other EU countries' documents"))}
+</div>
+<aside class="qside"><div class="qsheet" id="qsheet">
+<div class="q-top"><span class="q-brand">{MARK_W}<b>Vida Serena</b></span><span>Quotation<b class="q-ref"></b></span></div>
+<div class="q-meta"><div><small>Date</small><b class="q-date"></b></div><div><small>Valid until</small><b class="q-valid"></b></div></div>
+<table class="q-table"><thead><tr><th>Service</th><th>Amount</th></tr></thead><tbody class="q-lines"></tbody></table>
+<div class="q-total"><span>Estimated total</span><b>AED 0</b></div>
+<p class="q-fine">Indicative quotation based on Vida Serena's published service prices. Government fees, third-party charges and activity approvals can change the final amount, which we confirm in writing before you proceed. Bank accounts are subject to bank approval; quota and visa applications to regulatory approval.</p>
+<div class="q-btns"><button type="button" class="btn q-act" id="qWa">{ic("chat")} Send on WhatsApp</button><button type="button" class="btn line q-act" id="qPrint">{ic("file")} Download PDF</button><button type="button" class="link q-act" id="qCopy">Copy quote link</button></div>
+</div>
+<form class="form qmail" id="qForm" data-lead="quote"><b class="full">Email me this quotation</b><input type="hidden" name="quote"><input class="full" name="name" placeholder="Full name" required aria-label="Full name"><input name="email" type="email" placeholder="Email" required aria-label="Email"><input name="phone" type="tel" placeholder="Phone / WhatsApp" aria-label="Phone"><button class="btn full" type="submit">Send my quotation {ARROW}</button></form>
+</aside></div>
+<div class="qbar-m"><span class="q-count">No items yet</span><a class="btn sm" href="#qsheet">View quote</a></div>'''
+    price_cards = "".join(f'''<div class="pcard reveal"><div class="pc-h"><span class="qi">{ic(g["icon"])}</span><div><h3>{g["name"]}</h3><p>{g["blurb"]}</p></div></div>
+<ul>{"".join(f'<li><span>{i["name"]}</span><b>{money(i)}</b></li>' for i in g["items"])}</ul>{"".join(f'<p class="pnote">{n}</p>' for n in g["notes"])}<a class="link" href="~/services/{g["slug"]}.html">About this service {ARROW}</a></div>''' for g in PRICING)
+    pfaq = [("Are these prices fixed?", "They are Vida Serena's published service prices. Mainland formation can vary with the business activity, licensing authority and government requirements; we confirm the final figure in a written quotation before you pay anything."),
+            ("What does the free zone option cost?", "Free zone packages differ by zone (DMCC, IFZA, Meydan and others), activity, office and visa allocation. Add your activities in the builder and we'll send a written free zone quote."),
+            ("Can I save or share my quotation?", "Yes. Your selections are saved in the page link — use “Copy quote link”, send it on WhatsApp, or download it as a PDF."),
+            ("How do I proceed?", "Send your quotation on WhatsApp or by email. A relocation manager will confirm eligibility, the final amount and your timeline, usually within one business day.")]
+    body = phero([("Home", "index.html"), ("Pricing & quote", "")], "Pricing &amp; Instant Quotation", "Choose the services you need — company, visas, Golden Visa, licensing, banking and attestation — and get an itemised quotation in seconds. Download it as a PDF or send it to us on WhatsApp.",
+                 f'<a class="btn" href="#qb">Build my quotation {ARROW}</a><a class="btn line" href="#prices-list">View price list</a>')
+    body += f'''<section style="padding-top:72px"><div class="wrap">
+<div class="sec-head reveal"><span class="label">Quotation builder</span><h2>Build Your Quotation</h2><p class="lede">Switch on each service you need and adjust the numbers. Your quotation updates as you go.</p></div>
+{builder}</div></section>
+<section class="soft" id="prices-list"><div class="wrap">
+<div class="sec-head center reveal"><span class="label">Price list</span><h2>Our Services &amp; Pricing</h2><p class="lede">Clear, published prices for every service. No hidden fees — anything not listed is quoted in writing before you proceed.</p></div>
+<div class="pgrid">{price_cards}</div></div></section>
+<section><div class="wrap narrow"><div class="sec-head center reveal"><span class="label">Questions</span><h2>About Our Pricing</h2></div>{faq_html(pfaq)}</div></section>
+{cta_band("Ready to get started?", "Book a free 30-minute consultation and we'll confirm your route, eligibility and a final written quotation.")}
+<script type="application/json" id="prices">{_json.dumps(PRICING)}</script>
+<script src="~/assets/js/quote.js" defer></script>'''
+    page("costs.html", "Pricing & Instant Quotation — Dubai company setup, visas & licensing | Vida Serena", "Vida Serena price list and instant quotation builder: mainland company formation from AED 20,000, investor visa AED 5,000, Golden Visa AED 15,000, medical licensing, banking, tax and document attestation.", body, "costs")
 
     # pathway finder
     body = phero([("Home", "index.html"), ("Pathway finder", "")], "Find your route to Dubai in 60 seconds", "Four questions. A recommended route, realistic timeline and the first steps to take — plus the free Dubai Move Blueprint.")

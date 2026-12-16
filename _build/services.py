@@ -7,7 +7,7 @@ SERVICES = [
  "title": "Company formation in Dubai",
  "h1": "Set up your Dubai company — and your residency with it",
  "lede": "We match your activity to the right jurisdiction, prepare every document, and take you from idea to trade licence, investor visa and bank account.",
- "facts": [("Timeline", "2–6 weeks"), ("Ownership", "Up to 100% foreign"), ("Residency", "Investor visa, 2 years"), ("From", "AED 12,500 + visas")],
+ "facts": [("Timeline", "2–6 weeks"), ("Ownership", "Up to 100% foreign"), ("Residency", "Investor visa, 2 years"), ("Mainland package", "AED 20,000")],
  "intro": """<p>Your company is more than a licence: in Dubai it is also your sponsor. A well-structured company gives you an investor visa, lets you sponsor your family, opens the door to UAE banking, and keeps you compliant with corporate tax from day one.</p>
 <p>The decisions that matter most are made before you pay anything — the <strong>licence activity</strong>, the <strong>jurisdiction</strong> and the <strong>visa quota</strong>. Get those right and everything after is paperwork. We make sure they are right.</p>""",
  "who": [("briefcase", "Founders & SMEs", "Moving an existing business or launching a new one with a regional base in Dubai."),
@@ -42,7 +42,7 @@ SERVICES = [
  "title": "DHA licence for doctors & healthcare professionals",
  "h1": "Practise medicine in Dubai — we manage your DHA licence end to end",
  "lede": "For doctors, dentists, nurses, pharmacists and allied health professionals. We check your eligibility against the PQR, run your DataFlow verification, prepare you for the assessment and connect you with Dubai facilities.",
- "facts": [("Timeline", "2–6 months"), ("Authority", "DHA · DOH · MOHAP"), ("Residency", "Employment or Golden Visa"), ("First step", "PQR eligibility check")],
+ "facts": [("Timeline", "2–6 months"), ("Authority", "DHA · DOH · MOHAP"), ("Residency", "Employment or Golden Visa"), ("Medical licensing", "AED 20,000")],
  "intro": """<p>Healthcare in the UAE is licensed emirate by emirate. If you will practise in Dubai, your licence comes from the <strong>Dubai Health Authority (DHA)</strong>. Abu Dhabi is licensed by the <strong>Department of Health (DOH)</strong>, and the northern emirates by the <strong>Ministry of Health and Prevention (MOHAP)</strong>.</p>
 <p>All three follow the <strong>Unified Healthcare Professional Qualification Requirements (PQR)</strong>, which decide your professional title — consultant, specialist, general practitioner — based on your qualifications and post-qualification experience. Getting the title right at the start is the single biggest factor in how fast you are licensed.</p>""",
  "who": [("steth", "Physicians & surgeons", "Consultants, specialists and GPs across all specialties."),
@@ -101,7 +101,7 @@ SERVICES = [
  "title": "UAE Golden Visa",
  "h1": "The UAE Golden Visa — 10 years of residency, on your own terms",
  "lede": "Long-term residency that doesn't depend on an employer, lets you sponsor your family, and isn't cancelled by long stays abroad. We confirm your eligibility and manage the full application.",
- "facts": [("Validity", "10 years, renewable"), ("Sponsor", "Self-sponsored"), ("Family", "Spouse & children"), ("Process", "4–8 weeks typical")],
+ "facts": [("Validity", "10 years, renewable"), ("Sponsor", "Self-sponsored"), ("Family", "Spouse & children"), ("Service fee", "AED 15,000")],
  "intro": """<p>The Golden Visa is a long-term residence visa issued by the UAE federal authorities to people in specific categories — investors, entrepreneurs, specialised talents such as doctors and scientists, outstanding students and others.</p>
 <p>Its key advantages are independence and stability: you are effectively your own sponsor, your residency is not tied to a single job, you can sponsor family members, and the visa remains valid even if you spend long periods outside the UAE.</p>""",
  "who": [("chart", "Property investors", "Owners of qualifying UAE real estate, subject to the value threshold."),
@@ -136,7 +136,7 @@ SERVICES = [
  "title": "UAE residence and family visas",
  "h1": "Residence and family visas, without the queues",
  "lede": "Investor, partner, employment and family visas — from entry permit to Emirates ID. We handle the applications, book your medicals and keep everyone's timelines in step.",
- "facts": [("Timeline", "2–4 weeks per visa"), ("Validity", "Typically 2 years"), ("Proof", "Emirates ID"), ("Family", "Spouse, children, parents")],
+ "facts": [("Timeline", "2–4 weeks per visa"), ("Validity", "Typically 2 years"), ("From", "AED 4,000 per visa"), ("Family", "Spouse, children, parents")],
  "intro": """<p>Every UAE resident needs a sponsor: your own company (investor or partner visa), your employer (employment visa), a family member, or — for the Golden Visa — yourself. Since 2022 residence is no longer stamped in your passport; your <strong>Emirates ID</strong> is your proof of residency.</p>
 <p>Once you hold residency you can sponsor your spouse and children, subject to minimum income and suitable accommodation. We prepare family files in parallel with your own so everyone can move together.</p>""",
  "who": [("briefcase", "Company owners", "Investor and partner visas through your Dubai company."),
@@ -162,7 +162,7 @@ SERVICES = [
  "title": "Banking, corporate tax and VAT in the UAE",
  "h1": "Bank accounts and tax, set up right from day one",
  "lede": "Opening a UAE corporate account is where many relocations stall. We prepare a bank-ready file, introduce you to the right banks, and register you for corporate tax and VAT with our accounting partners.",
- "facts": [("Corporate tax", "9% above AED 375k"), ("VAT", "5%"), ("Personal income tax", "0%"), ("Bank opening", "2–6 weeks typical")],
+ "facts": [("Corporate tax", "9% above AED 375k"), ("VAT", "5%"), ("Tax compliance", "AED 6,000 / year"), ("Bank account", "AED 2,500 assistance")],
  "intro": """<p>UAE banks apply strict know-your-customer checks. They want to understand your business model, where your money comes from, and your substance in the UAE. A clear, well-documented application is the difference between two weeks and two months.</p>
 <p>On tax: the UAE has no personal income tax on salaries. Businesses are subject to <strong>corporate tax at 9%</strong> on taxable profit above AED 375,000 (0% below), and <strong>VAT at 5%</strong> once taxable supplies pass the AED 375,000 mandatory threshold. Every company must register for corporate tax, even if it owes nothing.</p>""",
  "who": [("briefcase", "New companies", "First corporate account and tax registrations."),
@@ -182,6 +182,30 @@ SERVICES = [
           ("Do I pay tax in Dubai on my salary?", "No, the UAE does not tax employment income. Your home country may still consider you tax-resident — take advice there before you move."),
           ("Is Small Business Relief still available?", "It applied to tax periods ending on or before 31 December 2026. We'll confirm with you whether any extension or new relief applies to your periods.")],
  "related": ["company-formation", "residence-visas", "relocation"]
+},
+{
+ "slug": "attestation", "name": "Document attestation", "icon": "file",
+ "blurb": "Degrees, marriage and birth certificates legalised for use in the UAE.",
+ "title": "Document attestation for the UAE — UK, Germany, EU and India",
+ "h1": "Your documents, attested and accepted in the UAE",
+ "lede": "Degrees for your licence, marriage certificates for your spouse's visa, birth certificates for your children: we get your documents legalised in their issuing country and by the UAE, so nothing stalls your move.",
+ "facts": [("Indian documents", "AED 600"), ("German documents", "AED 1,500"), ("UK documents", "AED 2,000"), ("Final step", "UAE MOFA")],
+ "intro": """<p>UAE authorities only accept foreign documents once they have been <strong>legalised</strong>: verified in the country that issued them, stamped by the UAE embassy there, and finally attested by the <strong>UAE Ministry of Foreign Affairs (MOFA)</strong>.</p>
+<p>Which documents you need depends on your route. Doctors and other licensed professionals need attested degrees; a spouse visa needs an attested marriage certificate; children's visas and school places need attested birth certificates. We tell you exactly which documents to send and handle every stage.</p>""",
+ "who": [("steth", "Doctors & clinicians", "Degree and specialist certificates for DHA, DOH or MOHAP."),
+         ("badge", "Licensed professionals", "Degrees and transcripts for professional licences."),
+         ("users", "Families", "Marriage and birth certificates for family visas and schools."),
+         ("briefcase", "Companies", "Corporate documents for UAE company and branch setup.")],
+ "included": ["Checklist of documents for your visa or licence route", "Collection and courier coordination", "Verification in the issuing country", "UAE embassy legalisation", "UAE Ministry of Foreign Affairs (MOFA) attestation", "Status updates until documents are returned"],
+ "steps": [("Checklist", "We confirm which documents you need.", "Day 1"),
+           ("Home country", "Notary and government verification.", "Week 1–2"),
+           ("UAE embassy", "Legalisation by the UAE mission.", "Week 2–3"),
+           ("UAE MOFA", "Final attestation in the UAE.", "Week 3–4")],
+ "extra": """<h2 class="reveal">Attestation pricing</h2><div class="scroll reveal"><table class="tbl"><thead><tr><th>Issuing country</th><th>Price</th></tr></thead><tbody><tr><td>Indian documents</td><td>AED 600</td></tr><tr><td>German documents</td><td>AED 1,500</td></tr><tr><td>UK documents</td><td>AED 2,000</td></tr><tr><td>Other EU countries' documents</td><td>AED 18,000</td></tr></tbody></table></div><p class="reveal" style="margin-top:16px;color:var(--mute)">Final charges may vary depending on document type, issuing country and relevant authority requirements. <a class="link" href="~/costs.html">Build your quote</a></p>""",
+ "faqs": [("Which documents need attesting?", "Typically degree certificates for professional licences, marriage certificates for spouse visas and birth certificates for children. We confirm the exact list for your route."),
+          ("How long does attestation take?", "Usually three to four weeks end to end, depending on the issuing country and courier times."),
+          ("Do you need my original documents?", "Yes — attestation stamps are applied to the originals, so they travel through each stage and are returned to you.")],
+ "related": ["healthcare-licensing", "residence-visas", "professional-licensing"]
 },
 {
  "slug": "relocation", "name": "Relocation & settling", "icon": "home",
